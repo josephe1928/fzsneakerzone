@@ -20,6 +20,8 @@ export const DEFAULT_SETTINGS = {
   adminPassword: DEFAULT_ADMIN_CODE,
 };
 
+const BASE_URL = import.meta.env.BASE_URL || '/';
+
 export const SAMPLE_PRODUCTS = [
   {
     id: 'fz-01-retro-runner',
@@ -31,7 +33,7 @@ export const SAMPLE_PRODUCTS = [
     description:
       'Sculpted multi-panel runner crafted with breathable mesh, brushed suede overlays, and a cushioned chunky rubber sole built for daily street wear.',
     inStock: true,
-    imageUrl: '/images/fz_retro_runner.jpg',
+    imageUrl: `${BASE_URL}images/fz_retro_runner.jpg`,
     createdAt: 1735400006000,
   },
   {
@@ -44,7 +46,7 @@ export const SAMPLE_PRODUCTS = [
     description:
       'Minimalist low-top silhouette featuring full-grain matte leather uppers, tonal waxed laces, and a stitched cupsole for a sharp, timeless look.',
     inStock: true,
-    imageUrl: '/images/fz_low_leather.jpg',
+    imageUrl: `${BASE_URL}images/fz_low_leather.jpg`,
     createdAt: 1735400005000,
   },
   {
@@ -57,7 +59,7 @@ export const SAMPLE_PRODUCTS = [
     description:
       'Cut from 480gsm loopback French terry cotton with a dropped shoulder, boxy cropped hem, and a clean double-layered drawstring-free hood.',
     inStock: true,
-    imageUrl: '/images/fz_boxy_hoodie.jpg',
+    imageUrl: `${BASE_URL}images/fz_boxy_hoodie.jpg`,
     createdAt: 1735400004000,
   },
   {
@@ -70,7 +72,7 @@ export const SAMPLE_PRODUCTS = [
     description:
       'Structured 260gsm combed cotton tee with a thick ribbed mock-neck collar, relaxed sleeves, and subtle monochrome tonal finish.',
     inStock: true,
-    imageUrl: '/images/fz_essential_tee.jpg',
+    imageUrl: `${BASE_URL}images/fz_essential_tee.jpg`,
     createdAt: 1735400003000,
   },
   {
@@ -83,7 +85,7 @@ export const SAMPLE_PRODUCTS = [
     description:
       'Relaxed wide-leg utility trousers in water-repellent cotton-nylon blend with gusseted bellow pockets and adjustable ankle bungee toggles.',
     inStock: true,
-    imageUrl: '/images/fz_cargo_pant.jpg',
+    imageUrl: `${BASE_URL}images/fz_cargo_pant.jpg`,
     createdAt: 1735400002000,
   },
   {
@@ -96,7 +98,7 @@ export const SAMPLE_PRODUCTS = [
     description:
       'Low-profile minimalist six-panel cap constructed from crisp matte ripstop nylon with a tonal curved brim and metal buckle strap.',
     inStock: true,
-    imageUrl: '/images/fz_monogram_cap.jpg',
+    imageUrl: `${BASE_URL}images/fz_monogram_cap.jpg`,
     createdAt: 1735400001000,
   },
 ];

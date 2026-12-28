@@ -13,7 +13,7 @@ import { subscribeProducts, subscribeSettings } from './services/firebase';
  */
 function isAdminRoute() {
   const path = window.location.pathname.replace(/\/+$/, '');
-  return path === '/admin' || window.location.hash === '#admin';
+  return path === '/admin' || path.endsWith('/admin') || window.location.hash === '#admin';
 }
 
 export default function App() {
@@ -82,9 +82,15 @@ export default function App() {
   }, []);
 
   function navigateTo(nextRoute) {
-    const targetPath = nextRoute === 'admin' ? '/admin' : '/';
-    if (window.location.pathname !== targetPath) {
-      window.history.pushState({}, '', targetPath);
+    const base = import.meta.env.BASE_URL || '/';
+    if (base !== '/') {
+      const nextUrl = nextRoute === 'admin' ? `${base}#admin` : base;
+      window.history.pushState({}, '', nextUrl);
+    } else {
+      const targetPath = nextRoute === 'admin' ? '/admin' : '/';
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState({}, '', targetPath);
+      }
     }
     setRoute(nextRoute);
     setSelectedProduct(null);
